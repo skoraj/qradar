@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 
 # === KONFIGURACJA ===
-QRADAR_HOST = "qradar-aio.anwim.net"
+QRADAR_HOST = ""
 SEC_TOKEN   = "WKLEJ-TUTAJ-TOKEN"
 API_VERSION = "22.0"
 OUTPUT_FILE = "qradar_rules.csv"
