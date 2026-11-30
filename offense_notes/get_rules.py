@@ -18,15 +18,11 @@ SEC_TOKEN   = "WKLEJ-TUTAJ-TOKEN"
 API_VERSION = "22.0"
 OUTPUT_FILE = "qradar_rules.csv"
 PAGE_SIZE   = 500
-# ====================
-
 # wylaczona weryfikacja certyfikatu (custom cert)
 SSL_CTX = ssl._create_unverified_context()
 
-BASE_URL = "https://{}/api/analytics/rules?fields={}&filter={}".format(
-    QRADAR_HOST,
-    urllib.parse.quote("id,name,enabled,building_block"),
-    urllib.parse.quote("building_block=false"))
+BASE_URL = "https://{}/api/analytics/rules?fields={}".format(
+    QRADAR_HOST, urllib.parse.quote("id,name,enabled"))
 
 
 def get_page(start, end):
@@ -68,8 +64,6 @@ def main():
         sys.stderr.write("Blad polaczenia: {}\n".format(e.reason))
         sys.exit(1)
 
-    # zabezpieczenie, gdyby filtr po stronie API nie zadzialal
-    rules = [r for r in rules if not r.get("building_block")]
     rules.sort(key=lambda r: r.get("id", 0))
 
     with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as f:
@@ -82,7 +76,7 @@ def main():
                 "true" if r.get("enabled") else "false",
             ])
 
-    print("Zapisano {} regul (bez building blockow) do {}".format(len(rules), OUTPUT_FILE))
+    print("Zapisano {} regul do {}".format(len(rules), OUTPUT_FILE))
 
 
 if __name__ == "__main__":
